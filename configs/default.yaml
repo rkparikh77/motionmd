@@ -1,0 +1,27 @@
+# MotionMD — Default Configuration
+
+pose:
+  model_complexity: 1          # 0=lite, 1=full, 2=heavy
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+gait:
+  min_peak_prominence: 0.02    # Minimum ankle oscillation prominence for cycle detection
+  min_cycle_duration_s: 0.4    # Discard cycles shorter than this (noise filter)
+  max_cycle_duration_s: 3.0    # Discard cycles longer than this
+
+metrics:
+  joints:
+    - left_knee
+    - right_knee
+    - left_hip
+    - right_hip
+    - left_ankle
+    - right_ankle
+
+output:
+  export_csv: true
+  export_json: true
+  export_plots: true
+  annotated_video: true
+  plot_dpi: 150

@@ -1,0 +1,7 @@
+mediapipe>=0.10
+opencv-python-headless>=4.8
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pandas>=2.1
+PyYAML>=6.0

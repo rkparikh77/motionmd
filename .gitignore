@@ -1,0 +1,27 @@
+# Data and outputs — often large or sensitive
+data/raw/
+data/processed/
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Env
+.env
+*.env
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/settings.json
+.idea/
