@@ -1,0 +1,12 @@
+fastapi>=0.111
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+reportlab>=4.1
+# Core analysis stack (mirrors project requirements.txt)
+mediapipe>=0.10
+opencv-python-headless>=4.8
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pandas>=2.1
+PyYAML>=6.0

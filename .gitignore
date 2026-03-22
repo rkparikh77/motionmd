@@ -25,3 +25,13 @@ build/
 # IDE
 .vscode/settings.json
 .idea/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# MediaPipe model (large binary, downloaded at runtime)
+configs/*.task
+
+# Docker temp volumes / job data
+/tmp/motionmd/

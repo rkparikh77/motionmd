@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+
+  # ── FastAPI backend ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # Hot reload: mount source dirs individually so changes are picked up
+      - ./motionmd:/app/motionmd
+      - ./backend:/app/backend
+      - ./configs:/app/configs
+      # Persist the MediaPipe model across restarts
+      - motionmd_configs:/app/configs
+      # Temp job storage
+      - motionmd_tmp:/tmp/motionmd
+    environment:
+      - PYTHONPATH=/app
+      - MPLBACKEND=Agg
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── React / Vite frontend ────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      # Hot reload: mount source (exclude node_modules)
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_TARGET=http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  motionmd_configs:
+  motionmd_tmp:
