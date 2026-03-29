@@ -1,10 +1,11 @@
 """Report generation — CSV export and summary text output."""
 
+from __future__ import annotations
+
 import csv
 import json
 from pathlib import Path
 from datetime import datetime
-from typing import List
 
 from .gait import GaitSummary
 from .metrics import aggregate_metrics
@@ -12,7 +13,7 @@ from .metrics import aggregate_metrics
 
 def export_angles_csv(
     timestamps: list[float],
-    angle_series: List[dict[str, float]],
+    angle_series: list[dict[str, float]],
     output_path: str | Path,
 ) -> Path:
     """Write per-frame joint angles to a CSV file.
@@ -78,7 +79,7 @@ def export_gait_json(summary: GaitSummary, output_path: str | Path) -> Path:
     return output_path.resolve()
 
 
-def print_summary(summary: GaitSummary, angle_series: List[dict[str, float]]) -> None:
+def print_summary(summary: GaitSummary, angle_series: list[dict[str, float]]) -> None:
     """Print a formatted gait analysis summary to stdout."""
     print("\n" + "=" * 50)
     print("  MotionMD — Gait Analysis Summary")

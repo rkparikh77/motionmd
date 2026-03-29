@@ -1,10 +1,11 @@
 """Visualization — skeleton overlay, joint angle plots, gait cycle charts."""
 
+from __future__ import annotations
+
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
-from typing import List
 
 from .pose import PoseFrame, POSE_CONNECTIONS
 from .gait import GaitSummary
@@ -44,8 +45,8 @@ def draw_skeleton(frame: np.ndarray, pose: PoseFrame, thickness: int = 2) -> np.
 
 def plot_joint_angles(
     timestamps: np.ndarray,
-    angle_series: List[dict],
-    joints: List[str] | None = None,
+    angle_series: list[dict],
+    joints: list[str] | None = None,
     save_path: str | Path | None = None,
 ) -> plt.Figure:
     """Plot joint angles over time.

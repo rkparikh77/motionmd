@@ -1,9 +1,10 @@
 """Gait cycle detection — cadence, stride length, stance/swing phase."""
 
+from __future__ import annotations
+
 import numpy as np
 from scipy.signal import find_peaks
 from dataclasses import dataclass
-from typing import List
 
 from .pose import PoseFrame, landmark_index
 
@@ -24,7 +25,9 @@ class GaitCycle:
 
 @dataclass
 class GaitSummary:
-    cycles: List[GaitCycle]
+    """Aggregate gait statistics for a full analysis session."""
+
+    cycles: list[GaitCycle]
     cadence_steps_per_min: float
     mean_cycle_duration_s: float
     stride_count: int
@@ -59,7 +62,7 @@ def detect_gait_cycles(
     right_y = np.array([f.landmarks[right_ankle_idx, 1] for f in detected])
     timestamps = np.array([f.timestamp_s for f in detected])
 
-    cycles: List[GaitCycle] = []
+    cycles: list[GaitCycle] = []
     for side, signal in [("left", left_y), ("right", right_y)]:
         # Invert: low Y in image = foot lifted = swing phase peak
         peaks, _ = find_peaks(-signal, prominence=min_prominence)

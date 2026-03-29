@@ -1,8 +1,11 @@
 """Video and webcam ingestion — frame extraction and source management."""
 
-import cv2
+from __future__ import annotations
+
+from collections.abc import Generator
 from pathlib import Path
-from typing import Generator
+
+import cv2
 import numpy as np
 
 
