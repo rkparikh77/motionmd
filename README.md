@@ -4,17 +4,18 @@
 
 Markerless, monocular gait analysis using MediaPipe Pose estimation. Built for clinical research at Penn GRASP Lab.
 
-> **Demo**
-> ![MotionMD demo](docs/demo.gif)
-> *(Replace with your own screen-capture once you have a test video)*
+From a single ordinary video of someone walking, MotionMD extracts cadence, stride length, left/right stride asymmetry, step width, and hip and knee range of motion, then produces an annotated video, CSV exports, and a PDF report.
+
+MotionMD is the movement-measurement layer for [Understudy](https://rkparikh77.github.io/understudy-rehab/), a home rehab robot that learns therapy from a therapist's demonstrations.
 
 ---
 
 ## Setup
 
 ```bash
-conda env create -f environment.yml
-conda activate motionmd
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 The MediaPipe pose model (~29 MB) is downloaded automatically on first run.
@@ -114,11 +115,6 @@ docker compose down -v           # also remove volumes (model cache, job files)
 | `GET`  | `/report/{job_id}` | Download 3-page PDF report |
 | `GET`  | `/health` | Liveness check |
 
-### Web UI screenshot
-
-> ![MotionMD Web Interface](docs/screenshot.png)
-> *(Replace placeholder once running)*
-
 ---
 
 ## Benchmarking against labelled datasets
@@ -152,7 +148,7 @@ subject01,stride_length_right_m,1.33
 ## Tests
 
 ```bash
-conda activate motionmd
+source .venv/bin/activate
 pytest tests/ -v
 ```
 
@@ -202,14 +198,7 @@ Calibration: leg length ≈ 0.53 × subject height (Winter 2009, Table 4.1); pix
 
 > Formal comparison against Vicon 3-D motion capture is in progress (IRB approval pending).
 
-Placeholder benchmark results (run `benchmark_vs_dataset.py` to populate):
-
-| Metric | N subjects | MAE | RMSE |
-|--------|-----------|-----|------|
-| cadence (steps/min) | — | — | — |
-| stride_length_left_m | — | — | — |
-| stride_length_right_m | — | — | — |
-| stride_length_asymmetry_pct | — | — | — |
+Accuracy numbers will be reported here once that comparison is complete. To benchmark against your own labelled data, run `scripts/benchmark_vs_dataset.py`.
 
 ---
 
