@@ -1,4 +1,6 @@
-# MotionMD — Gait Analysis Toolkit
+# motionmd: Markerless Monocular Gait Analysis with Pose Estimation
+
+**Computer vision for clinical biomechanics: markerless human pose estimation (MediaPipe Pose) on ordinary single-camera video, turned into spatiotemporal gait metrics, annotated video, CSV and PDF reports.**
 
 [![Tests](https://github.com/rkparikh77/motionmd/actions/workflows/test.yml/badge.svg)](https://github.com/rkparikh77/motionmd/actions/workflows/test.yml)
 
@@ -9,6 +11,12 @@ From a single ordinary video of someone walking, MotionMD extracts cadence, stri
 MotionMD is the movement-measurement layer for [Understudy](https://rkparikh77.github.io/understudy-rehab/), a home rehab robot that learns therapy from a therapist's demonstrations.
 
 ---
+
+## Highlights
+
+- **Gait metrics:** cadence, stride length, left/right stride asymmetry, step width, hip and knee range of motion.
+- **Tooling:** CLI, Dockerized web interface, benchmarking script for labelled datasets, CI-tested.
+- **Research prototype:** validation against Vicon motion capture is pending; not for clinical use.
 
 ## Setup
 
